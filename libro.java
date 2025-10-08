@@ -4,14 +4,14 @@ class libro{
     private String ISBN;
     private boolean disponible;
 
-    public Libro() {
+    public libro() {
         this.titulo = "Sin título";
         this.autor = "Desconocido";
         this.ISBN = "0000";
         this.disponible = true;
     }
 
-    public Libro(String titulo, String autor, String ISBN, boolean disponible) {
+    public libro(String titulo, String autor, String ISBN, boolean disponible) {
         this.titulo = titulo;
         this.autor = autor;
         this.ISBN = ISBN;
