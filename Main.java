@@ -1,68 +1,36 @@
 public class Main {
     public static void main(String[] args) {
         
-        //Crear libros
-        Libro libro1 = new Libro("La ciudad y lo perros", "Mario Vargas Llosa", "0001", true);
-        Libro libro2 = new Libro("El túnel", "Ernesto Sábato", "0002", true);
-        Libro libro3 = new Libro("El patito feo", "Ronald Manrique", "0003", false);
+        Biblioteca biblioteca= new Biblioteca();
 
-        //Crear usuarios
-        Usuario usuario1 = new Usuario("Omar");
-        Usuario usuario2 = new Usuario("Djins");
+        //Inicializar datos
+        biblioteca.InicializarDatos();
 
-        //Lista de libros
-        System.out.println("Lista de libros:");
-        System.out.println(libro1);
-        System.out.println(libro2);
-        System.out.println(libro3);
-        System.out.println();
+        //Mostrar libros y usuarios
+        biblioteca.MostrarLibros();
+        biblioteca.MostrarUsuarios();
+
+        //Busqueda de libros y nombres
+        Libro libro1 = biblioteca.BuscarLibroPorISBN("0001");
+        Libro libro2 = biblioteca.BuscarLibroPorISBN("0002");
+
+        Usuario usuario1 = biblioteca.BuscarUsuarioPorNombre("Djins");
+        Usuario usuario2 = biblioteca.BuscarUsuarioPorNombre("Omar");
 
         //Prestar libros
-        System.out.println("Préstamos:");
-        if (usuario1.tomarPrestado(libro1)) {
-            System.out.print("Préstamo realizado.\n");
-        } else {
-            System.out.print("No se pudo realizar el préstamo.\n");
-        }
+        biblioteca.PrestarLibro(libro1 , usuario1);
+        biblioteca.PrestarLibro(libro2 , usuario2);
+        
+        //Mostrar libros y usuarios
+        biblioteca.MostrarLibros();
+        biblioteca.MostrarUsuarios();
 
-        if (usuario2.tomarPrestado(libro3)) {
-            System.out.println("Préstamo realizado.\n");
-        } else {
-            System.out.println("No se pudo realizar el préstamo.\n");
-        }
+        //Devolver libros
+        biblioteca.DevolverLibro(libro2, usuario2);
 
-        // Estado de los libros después del préstamo
-        System.out.println("Estado de libros después de préstamos:");
-        System.out.println(libro1);
-        System.out.println(libro2);
-        System.out.println(libro3);
-        System.out.println();
-
-        // Mostrar cantidad de libros prestados a casa usuario
-        System.out.println("Libros prestados a usuarios:");
-        System.out.println(usuario1);
-        System.out.println(usuario2);
-        System.out.println();
-
-        // Devolución de libro
-        System.out.println("Devolución:");
-        if (usuario1.devolverLibro(libro1)) {
-            System.out.println("Devolución realizada correctamente.\n");
-        } else {
-            System.out.println("No se pudo devolver el libro.\n");
-        }
-
-        // Estado final de los libros
-        System.out.println("Estado final de libros:");
-        System.out.println(libro1);
-        System.out.println(libro2);
-        System.out.println(libro3);
-        System.out.println();
-
-        //Mostrar cantidad de libros prestados a casa usuario
-        System.out.println("Estado de usuarios:");
-        System.out.println(usuario1);
-        System.out.println(usuario2);
+        //Mostrar libros y usuarios
+        biblioteca.MostrarLibros();
+        biblioteca.MostrarUsuarios();
     }
     
 }
